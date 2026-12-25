@@ -1,0 +1,56 @@
+.story h2, .uses h2, .lengths h2, .questions h2, .close h2 { font-size: clamp(2rem, 5.5vw, 3.5rem); letter-spacing: calc(var(--display-tracking) * 1.5); }
+.story__lead-in { position: absolute; bottom: 100%; left: 0; width: 1px; height: 300vh; visibility: hidden; pointer-events: none; }
+.story__cols { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.5rem, 5vw, 4.5rem); }
+.story__steps { grid-column: 1; grid-row: 1; }
+.story__steps li { min-height: 78vh; display: flex; align-items: center; }
+.story__steps li > div { position: relative; padding-left: 1.5rem; }
+.story__steps li > div::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--yellow); box-shadow: 0 0 0 1px var(--yellow-edge); transform: scaleY(0); transform-origin: top; transition: transform 320ms var(--out); }
+.story__steps li[data-current] > div::before { transform: none; }
+.story__steps h3 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+.story__steps p { margin-top: 0.6rem; font-size: 1.1875rem; max-width: 26rem; }
+
+/* ── The stage ── */
+.story__stage { grid-column: 2; grid-row: 1; position: sticky; top: calc(50vh - 11rem); align-self: start; height: 25rem; padding: 0; container-type: inline-size; display: grid; align-items: center; }
+/* 1em is one unit of the strip's type, sized so the longest line always fits. */
+.story__scene { position: relative; height: 15em; margin-inline: 1.5em; font-size: min(1.125rem, 4.35cqi); --t: 480ms; transition: transform var(--t) var(--out); transform: translateY(4.5em); }
+.story__paper { position: absolute; inset: 0 auto 0 0; width: 20em; background: #fff; color: #10332a; transition: clip-path var(--t) var(--out), transform var(--t) var(--out);
+  clip-path: polygon(0 0, 0 0, 100% 0, 100% 0, 100% 3.5em, 0 3.5em); }
+.story__window { position: relative; height: 3.5em; overflow: hidden; transition: transform var(--t) var(--out); }
+.story__lines { transition: transform var(--t) var(--out); }
+.story__lines p { height: 3.5em; line-height: 3.5em; padding-left: 1em; white-space: nowrap; font-family: var(--mono); }
+.story__offcut { position: absolute; top: 0; left: 20em; width: 24em; height: 3.5em; line-height: 3.5em; overflow: hidden; white-space: nowrap; background: #fff; color: #10332a; font-family: var(--mono); transition: transform 620ms cubic-bezier(.5, 0, .8, .5), opacity 300ms 320ms; }
+.story__terms, .story__qr { position: absolute; left: 1em; top: 6.4em; transition: opacity 220ms, transform var(--t) var(--out); opacity: 0; transform: translateY(1em); }
+.story__terms { right: 1em; padding-top: 1em; border-top: 2px dashed #a9c0b4; display: grid; gap: 0.6em; font-weight: 600; }
+.story__terms p { display: flex; align-items: center; gap: 0.5em; }
+.story__qr { top: 5.7em; }
+.story__qr .qr, .story__qr svg { width: 8.6em !important; height: 8.6em !important; }
+.story__paper::before { content: ''; position: absolute; z-index: 1; top: 1em; left: 50%; width: 1.2em; height: 1.2em; margin-left: -0.6em; border-radius: 50%; background: var(--mat); transform: scale(0); transition: transform var(--travel) var(--out); }
+.story__rows p { position: absolute; left: 0; width: 20em; height: 3.5em; line-height: 3.5em; padding-left: 1em; background: #fff; color: #10332a; font-family: var(--mono); opacity: 0; transform: translateY(2em); transition: opacity 260ms, transform var(--t) var(--out); }
+.story__rows p:nth-child(1) { top: 6em; }
+.story__rows p:nth-child(2) { top: 10em; transition-delay: 70ms; }
+
+/* Cut */
+.story__stage:not([data-step='-1']) .story__offcut { transform: translate(4em, 13em) rotate(14deg); opacity: 0; }
+[data-step='0'] .story__paper, [data-step='1'] .story__paper { clip-path: polygon(0 0, 0 0, 100% 0, 100% 0, calc(100% - 1.2em) 3.5em, 0 3.5em); }
+[data-step='0'] .story__lines { transform: translateY(-33.333%); }
+/* Name */
+:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='4']) .story__lines { transform: translateY(-66.667%); }
+/* Terms, then QR: the strip opens out into a tag */
+:is([data-step='2'], [data-step='3']) .story__paper { clip-path: polygon(0 2em, 2em 0, calc(100% - 2em) 0, 100% 2em, 100% 100%, 0 100%); }
+:is([data-step='2'], [data-step='3']) .story__paper::before { transform: none; }
+:is([data-step='2'], [data-step='3']) .story__window { transform: translateY(2.2em); }
+[data-step='2'] .story__terms, [data-step='3'] .story__qr { opacity: 1; transform: none; transition-delay: 120ms; }
+/* Once the offcut is gone the piece moves to the middle: 23em is its width plus both margins. */
+:is([data-step='2'], [data-step='3'], [data-step='4']) .story__scene { transform: translateX(calc((100cqi - 23em) / 2)); }
+/* File */
+[data-step='4'] .story__paper { transform: translateY(2em); clip-path: polygon(0 0, 0 0, 100% 0, 100% 0, 100% 3.5em, 0 3.5em); }
+[data-step='4'] .story__rows p { opacity: 1; transform: none; }
+
+@media (max-width: 40rem) {
+  .story__cols { display: block; margin-top: 1.25rem; }
+  /* Bleeds to the edges and pins under the header, with the steps passing below. */
+  .story__stage { top: 4.25rem; z-index: 2; height: 17rem; margin-inline: -1.25rem; border-radius: 0; }
+  .story__steps li { min-height: 62svh; align-items: flex-start; padding-top: 14svh; }
+  .story__steps li:last-child { min-height: 48svh; }
+}
+@media (max-height: 34rem) and (min-width: 40.01rem) { .story__stage { top: 4.75rem; height: calc(100svh - 5.5rem); } .story__scene { font-size: min(0.9rem, 4.35cqi, 5.6svh); } }

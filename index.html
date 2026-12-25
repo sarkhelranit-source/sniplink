@@ -2,14 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sniplink — Shorten Any Link in Milliseconds</title>
-    <meta name="description" content="Paste a long URL and get a clean, shareable short link instantly. Built on AWS serverless infrastructure for blazing speed and zero downtime." />
-    <meta name="theme-color" content="#06060f" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <!-- Served from /assets because CloudFront sends other root paths to the redirect Lambda. -->
+    <link rel="manifest" href="/assets/manifest.json" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2" />
+    <title>Sniplink: long links, cut short</title>
+    <meta name="description" content="Paste a long URL and cut it down to a short link you can share, with custom aliases, expiry dates, passwords and QR codes." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dfe9e3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b241d" />
+    <script>
+      // Set the theme before first paint. Same key as src/lib/theme.js.
+      try { var saved = localStorage.getItem('sniplink-theme') } catch { /* storage blocked */ }
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
   </head>
   <body>
     <div id="root"></div>

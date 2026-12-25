@@ -10,7 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@aws-amplify/ui-react": "^6.15.4",
+    "@fontsource-variable/geist-mono": "^6.0.0",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
     "aws-amplify": "^6.18.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.6",

@@ -30,7 +30,7 @@ A production-grade, serverless URL shortening platform built entirely on AWS. Sn
 
 | Layer | Technology |
 |:---|:---|
-| **Frontend** | React 19, Vite 8, AWS Amplify UI |
+| **Frontend** | React 19, Vite 8, AWS Amplify (Auth) |
 | **Authentication** | Amazon Cognito (User Pool + JWT Authorizer) |
 | **API** | Amazon API Gateway (HTTP API) |
 | **Compute** | AWS Lambda (Node.js 24.x) |

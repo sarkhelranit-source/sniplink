@@ -1,0 +1,11 @@
+.finder { display: flex; gap: 0.6rem; }
+.finder__search { position: relative; flex: 1; min-width: 0; }
+.finder__search .icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.finder .finder__search input { padding-left: 2.6rem; }
+.finder select { width: auto; }
+.finder__tags { margin-top: 0.75rem; }
+.finder__tags .chip { padding: 0.4rem 0.8rem; }
+.finder__count { margin: 1.25rem 0 0.6rem; color: var(--ink-2); }
+.empty { padding: clamp(2rem, 6vw, 4rem) 1.5rem; border: 2px dashed var(--control); border-radius: 6px; display: grid; justify-items: start; gap: 0.75rem; }
+.empty h2 { font-size: 1.5rem; }
+@media (max-width: 34rem) { .finder { flex-direction: column; } .finder select { width: 100%; } }

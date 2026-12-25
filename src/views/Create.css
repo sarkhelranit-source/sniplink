@@ -1,0 +1,41 @@
+.result { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.25rem; margin-top: 1.5rem; }
+.result__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.result__qr { flex: none; background: #fff; border: 0; padding: 0; line-height: 0; transition: transform var(--quick) var(--out); }
+.result__qr:active { transform: scale(0.95); }
+@media (hover: hover) { .result__qr:hover:not(:active) { transform: scale(1.05); } }
+
+.options { margin-top: 1rem; background: var(--panel); border-radius: 6px; }
+.options__toggle { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 3.5rem; padding: 0.5rem 1.25rem; background: none; border: 0; font-weight: 600; text-align: left; }
+.options__toggle span { font-weight: 400; color: var(--ink-2); }
+.options__toggle .icon { transition: transform var(--travel) var(--out); }
+.options__toggle[aria-expanded='true'] .icon { transform: rotate(180deg); }
+/* Opens by growing its one grid row; visibility keeps the closed fields out of reach. */
+.options__fold { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--travel) var(--out), visibility var(--travel); }
+.options__fold[data-open] { grid-template-rows: 1fr; visibility: visible; }
+.options__fold > * { min-height: 0; overflow: hidden; }
+.options__fold:not([data-open]) > * { padding-block: 0; }
+.options__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; padding: 0.75rem 1.25rem 1.5rem; }
+.options__grid .chips { margin-top: 0.5rem; }
+.expiry .field { margin-top: 0.9rem; }
+
+.recent { margin-top: 2.5rem; }
+.recent h2 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.recent li { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; border-top: 1.5px solid var(--line); }
+.recent li { animation: file-in 320ms var(--out); }
+@keyframes file-in { from { opacity: 0; transform: translateY(-14px) rotate(-0.6deg); } }
+.recent li > div { flex: 1; min-width: 0; }
+.recent li a { font-family: var(--mono); font-weight: 600; overflow-wrap: anywhere; }
+.recent li p { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent time { color: var(--ink-2); font-size: 0.9375rem; white-space: nowrap; }
+
+@media (max-width: 44rem) {
+.options__grid { grid-template-columns: minmax(0, 1fr); }
+  .recent time { display: none; }
+}
+@media (max-width: 34rem) {
+  .result { flex-direction: column; align-items: stretch; }
+  .result__actions .btn { flex: 1; }
+  .result__actions .btn--primary { flex-basis: 100%; }
+  .result__qr { align-self: flex-start; }
+  .options__toggle span { display: none; }
+}

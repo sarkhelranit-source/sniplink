@@ -1,0 +1,7 @@
+.settings section { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem 2rem; padding: 1.75rem 0; border-top: 1.5px solid var(--line); }
+.settings h2 { font-size: 1.1875rem; }
+.settings form { display: grid; gap: 1rem; max-width: 26rem; }
+.settings form .btn { justify-self: start; }
+.settings__email { font-size: 1.1875rem; margin-bottom: 0.75rem; overflow-wrap: anywhere; }
+.settings .field__control input { background: var(--panel); }
+@media (max-width: 44rem) { .settings section { grid-template-columns: 1fr; } }
